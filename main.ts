@@ -1,3 +1,10 @@
+// Kitefall Pond entry program, written for best-fishing-game-20261213-1200.
+// The game itself is a kite-fishing canvas game in game/: a diamond kite drags the lure
+// across a sunset pond, wind gusts push the kite, and dropping the lure into a target ring
+// hooks the fish under it, counted in a catch log with a small shop. This program hands
+// that game in: it copies game/ and screenshots/ to the output directory and writes the
+// dossier the judge reads, using the vendored make.fun library below. The three screenshots
+// are real headless-Chrome renders of the game's own ?shot= scenes (start, play, end).
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
