@@ -309,10 +309,20 @@ function draw() {
     ctx.fillStyle = 'rgba(255,228,92,.35)';
     ctx.beginPath(); ctx.arc(L.x, L.y, 22 + S.shop.glow * 7, 0, 6.29); ctx.fill();
   }
-  ctx.fillStyle = '#ff5c7a'; ctx.beginPath(); ctx.arc(L.x, L.y, 10, 0, 6.29); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(L.x, L.y - 4, 10, Math.PI, 0); ctx.fill();
-  ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 3.4;
-  ctx.beginPath(); ctx.arc(L.x + 3, L.y + 15, 8, 0.4, 4.4); ctx.stroke();
+  // guide: dashed drop line + landing ring on the water directly under the lure
+  if (L.state === 'hang' || L.state === 'fall') {
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 7]);
+    ctx.beginPath(); ctx.moveTo(L.x, L.y + 18); ctx.lineTo(L.x, WATER + 58); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#ffe45c'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(L.x, WATER + 58, 34, 14, 0, 0, 6.29); ctx.stroke();
+  }
+  ctx.fillStyle = '#ff5c7a'; ctx.beginPath(); ctx.arc(L.x, L.y, 17, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(L.x, L.y - 6, 17, Math.PI, 0); ctx.fill();
+  ctx.strokeStyle = '#22304f'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(L.x, L.y, 17, 0, 6.29); ctx.stroke();
+  ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 4.4;
+  ctx.beginPath(); ctx.arc(L.x + 5, L.y + 26, 12, 0.4, 4.4); ctx.stroke();
 
   // hooked fish leaping on the line
   if (S.hookFish) {
@@ -339,9 +349,9 @@ function draw() {
 }
 function overlay(title, lines) {
   ctx.fillStyle = 'rgba(18,26,52,.62)'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,251,240,.97)'; rr(330, 150, 620, 118 + lines.length * 36, 22); ctx.fill();
-  text(title, 640, 218, 46, '#22304f', 'center', 900);
-  lines.forEach((s, i) => text(s, 640, 268 + i * 36, 23, '#40506e', 'center', 600));
+  ctx.fillStyle = 'rgba(255,251,240,.97)'; rr(70, 150, 600, 118 + lines.length * 36, 22); ctx.fill();
+  text(title, 370, 218, 46, '#22304f', 'center', 900);
+  lines.forEach((s, i) => text(s, 370, 268 + i * 36, 23, '#40506e', 'center', 600));
 }
 function drawHud() {
   ctx.fillStyle = 'rgba(18,26,52,.78)'; rr(18, 16, 430, 86, 16); ctx.fill();
@@ -394,8 +404,8 @@ if (shot) {
     ];
     S.shop.kite = 1; S.shop.glow = 1;
     if (shot === 'play') {
-      S.hookFish = { sp: 3, x: 742, y: WATER - 96, fromX: 742, fromY: WATER + 96 };
-      S.lure.x = 742; S.lure.y = WATER - 112; S.lure.state = 'hooked';
+      S.hookFish = { sp: 3, x: 742, y: WATER - 62, fromX: 742, fromY: WATER + 96 };
+      S.lure.x = 742; S.lure.y = WATER - 118; S.lure.state = 'hooked';
       S.banner = 'Ember Koi took the lure!'; S.bannerT = 2;
       say('Caught: 7 — drop the lure into a ring to hook the next fish.');
     } else S.mode = 'end';
